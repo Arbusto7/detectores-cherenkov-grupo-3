@@ -1,0 +1,36 @@
+{
+  "rich": {
+    "pion": {
+      "radio_medio_cm": 5.290401566842757,
+      "radio_desviacion_cm": 0.05724308933333477,
+      "fotones_promedio": 13.93
+    },
+    "kaon": {
+      "radio_medio_cm": 4.585453436589626,
+      "radio_desviacion_cm": 0.06198082228688486,
+      "fotones_promedio": 10.473333333333333
+    },
+    "proton": {
+      "radio_medio_cm": 1.6085662283872115,
+      "radio_desviacion_cm": 0.11962917271539081,
+      "fotones_promedio": 1.2733333333333334
+    }
+  },
+  "muones_agua": {
+    "eventos": 200000,
+    "momento_medio_GeV_c": 4.269248154169481,
+    "momento_mediano_GeV_c": 1.6022192360081924,
+    "umbral_GeV_c": 0.11987384700086655,
+    "fraccion_emite": 0.962415,
+    "theta_mediana_grados": 41.268883115719106,
+    "fraccion_theta_mayor_40_grados": 0.788585
+  },
+  "dispersion_cromatica": {
+    "fotones_simulados": 147082,
+    "theta_min_grados": 41.3733412099457,
+    "theta_max_grados": 42.59256974047119,
+    "theta_media_grados": 41.96996479175312,
+    "theta_sd_grados": 0.3044968544972521,
+    "ancho_aproximado_a_1m_cm": 0.8647350820518062
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "fotones_cm_beta1_n_constante": 334.1124207611602,
+  "quad_o_gauss_alto_orden": 334.1124207611605,
+  "fotones_cm_eV_n_constante": 161.68790728531934,
+  "fotones_cm_agua_dispersa_beta1": 341.1099123275256,
+  "fotoelectrones_cm_beta1_coleccion_total": 65.46089537481598,
+  "muon_tanque_agua": {
+    "beta": 0.9996513170697108,
+    "fotones_por_cm": 340.8147254209465,
+    "fotones_total": 40897.76705051358,
+    "fotoelectrones_esperados": 784.8532419676943,
+    "incertidumbre_poisson_aprox": 28.01523232043051
+  },
+  "muon_MC": {
+    "eventos": 20000,
+    "fotones_media": 40898.1177,
+    "fotones_sd": 202.50957593829978,
+    "fotoelectrones_media": 783.4544,
+    "fotoelectrones_sd": 27.85087468357143,
+    "probabilidad_detectar_foton": 0.019154540172962708
+  },
+  "integracion": {
+    "valor_analitico_n_constante": 334.1124207611602,
+    "valor_agua_dispersa": 341.1099123275256,
+    "aumento_por_dispersion_porcentaje": 2.0943524189923846,
+    "fotoelectrones_cm_QE": 65.46089537481598,
+    "error_simpson_9_puntos": 5.975808867357457e-05,
+    "error_gauss_9_puntos": 4.678646831240277e-13
+  },
+  "electrones_CSDA": [
+    {
+      "T0_MeV": 0.3,
+      "fotones": 0.6106879109795113,
+      "fotones_por_MeV": 2.035626369931704,
+      "camino_sobre_umbral_cm": 0.01569396535503468
+    },
+    {
+      "T0_MeV": 0.5,
+      "fotones": 13.717950593768503,
+      "fotones_por_MeV": 27.435901187537006,
+      "camino_sobre_umbral_cm": 0.10753901457357068
+    },
+    {
+      "T0_MeV": 0.75,
+      "fotones": 43.132083192859426,
+      "fotones_por_MeV": 57.5094442571459,
+      "camino_sobre_umbral_cm": 0.2343738968524462
+    },
+    {
+      "T0_MeV": 1,
+      "fotones": 79.43507714425601,
+      "fotones_por_MeV": 79.43507714425601,
+      "camino_sobre_umbral_cm": 0.36694003276160775
+    },
+    {
+      "T0_MeV": 1.5,
+      "fotones": 160.77829403709876,
+      "fotones_por_MeV": 107.18552935806584,
+      "camino_sobre_umbral_cm": 0.6369653072541419
+    },
+    {
+      "T0_MeV": 2,
+      "fotones": 246.5893905953868,
+      "fotones_por_MeV": 123.2946952976934,
+      "camino_sobre_umbral_cm": 0.9068021532726112
+    },
+    {
+      "T0_MeV": 3,
+      "fotones": 420.9051030925438,
+      "fotones_por_MeV": 140.30170103084794,
+      "camino_sobre_umbral_cm": 1.4379877986853662
+    },
+    {
+      "T0_MeV": 5,
+      "fotones": 764.6783649422985,
+      "fotones_por_MeV": 152.9356729884597,
+      "camino_sobre_umbral_cm": 2.4632684727132195
+    },
+    {
+      "T0_MeV": 8,
+      "fotones": 1260.2910570392844,
+      "fotones_por_MeV": 157.53638212991055,
+      "camino_sobre_umbral_cm": 3.9264128115365704
+    },
+    {
+      "T0_MeV": 10,
+      "fotones": 1578.4827343374857,
+      "fotones_por_MeV": 157.84827343374857,
+      "camino_sobre_umbral_cm": 4.862628816026268
+    },
+    {
+      "T0_MeV": 20,
+      "fotones": 3055.554165235799,
+      "fotones_por_MeV": 152.77770826178994,
+      "camino_sobre_umbral_cm": 9.19943145170278
+    }
+  ]
+}

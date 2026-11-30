@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<text x="500.0" y="38.0" font-size="22" text-anchor="middle" fill="#263746" font-weight="bold">Luz producida por electrones que se frenan en agua</text>
+<line x1="105.0" y1="70" x2="105.0" y2="500" stroke="#dce4e8"/>
+<text x="105.0" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >0</text>
+<line x1="261.2" y1="70" x2="261.2" y2="500" stroke="#dce4e8"/>
+<text x="261.2" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >5</text>
+<line x1="417.5" y1="70" x2="417.5" y2="500" stroke="#dce4e8"/>
+<text x="417.5" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >10</text>
+<line x1="573.8" y1="70" x2="573.8" y2="500" stroke="#dce4e8"/>
+<text x="573.8" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >15</text>
+<line x1="730.0" y1="70" x2="730.0" y2="500" stroke="#dce4e8"/>
+<text x="730.0" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >20</text>
+<line x1="105" y1="500.0" x2="730" y2="500.0" stroke="#dce4e8"/>
+<text x="93.0" y="505.0" font-size="13" text-anchor="end" fill="#263746" >0</text>
+<line x1="105" y1="392.5" x2="730" y2="392.5" stroke="#dce4e8"/>
+<text x="93.0" y="397.5" font-size="13" text-anchor="end" fill="#263746" >825</text>
+<line x1="105" y1="285.0" x2="730" y2="285.0" stroke="#dce4e8"/>
+<text x="93.0" y="290.0" font-size="13" text-anchor="end" fill="#263746" >1.65e+03</text>
+<line x1="105" y1="177.5" x2="730" y2="177.5" stroke="#dce4e8"/>
+<text x="93.0" y="182.5" font-size="13" text-anchor="end" fill="#263746" >2.48e+03</text>
+<line x1="105" y1="70.0" x2="730" y2="70.0" stroke="#dce4e8"/>
+<text x="93.0" y="75.0" font-size="13" text-anchor="end" fill="#263746" >3.3e+03</text>
+<line x1="105" y1="500" x2="730" y2="500" stroke="#334e5c" stroke-width="2"/>
+<line x1="105" y1="70" x2="105" y2="500" stroke="#334e5c" stroke-width="2"/>
+<text x="417.5" y="563.0" font-size="16" text-anchor="middle" fill="#263746" >Energia inicial T0 (MeV)</text>
+<text x="28.0" y="285.0" font-size="16" text-anchor="middle" fill="#263746" transform="rotate(-90 28 285.0)">Fotones Cherenkov</text>
+<path d="M 114.4 499.9 L 120.6 498.2 L 128.4 494.4 L 136.2 489.6 L 151.9 479.1 L 167.5 467.9 L 198.8 445.2 L 261.2 400.4 L 355.0 335.8 L 417.5 294.3 L 730.0 101.9" fill="none" stroke="#147D92" stroke-width="3"/>
+<circle cx="114.4" cy="499.9" r="3.2" fill="#147D92"/>
+<circle cx="120.6" cy="498.2" r="3.2" fill="#147D92"/>
+<circle cx="128.4" cy="494.4" r="3.2" fill="#147D92"/>
+<circle cx="136.2" cy="489.6" r="3.2" fill="#147D92"/>
+<circle cx="151.9" cy="479.1" r="3.2" fill="#147D92"/>
+<circle cx="167.5" cy="467.9" r="3.2" fill="#147D92"/>
+<circle cx="198.8" cy="445.2" r="3.2" fill="#147D92"/>
+<circle cx="261.2" cy="400.4" r="3.2" fill="#147D92"/>
+<circle cx="355.0" cy="335.8" r="3.2" fill="#147D92"/>
+<circle cx="417.5" cy="294.3" r="3.2" fill="#147D92"/>
+<circle cx="730.0" cy="101.9" r="3.2" fill="#147D92"/>
+<line x1="754" y1="80" x2="779" y2="80" stroke="#147D92" stroke-width="3"/>
+<text x="788.0" y="85.0" font-size="13" text-anchor="start" fill="#263746" >Calculo CSDA</text>
+</svg>

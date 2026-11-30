@@ -1,0 +1,55 @@
+{
+  "contador_aerogel": {
+    "p_min_GeV_c": 1.102805126803043,
+    "p_max_GeV_c": 2.83961681689609,
+    "eficiencia_pion": 0.9999406950539675,
+    "probabilidad_falso_kaon": 0.0,
+    "pureza_pion": 1.0
+  },
+  "umbrales_momento_GeV_c": {
+    "pion": 0.8028051268030431,
+    "kaon": 2.83961681689609,
+    "proton": 5.396915797907025
+  },
+  "agua_compton": {
+    "T_umbral_electron_MeV": 0.2618073805612843,
+    "E_gamma_min_MeV": 0.4207785329515178,
+    "resultados": [
+      {
+        "E_gamma_MeV": 0.3,
+        "borde_compton_MeV": 0.16201635474092932,
+        "fraccion_electron_sobre_umbral": 0.0
+      },
+      {
+        "E_gamma_MeV": 0.5,
+        "borde_compton_MeV": 0.33090691426357377,
+        "fraccion_electron_sobre_umbral": 0.269785
+      },
+      {
+        "E_gamma_MeV": 0.662,
+        "borde_compton_MeV": 0.4776504095547303,
+        "fraccion_electron_sobre_umbral": 0.4881
+      },
+      {
+        "E_gamma_MeV": 1.0,
+        "borde_compton_MeV": 0.7964957532140744,
+        "fraccion_electron_sobre_umbral": 0.70338
+      },
+      {
+        "E_gamma_MeV": 2.2233,
+        "borde_compton_MeV": 1.9941358467489592,
+        "fraccion_electron_sobre_umbral": 0.90315
+      },
+      {
+        "E_gamma_MeV": 6.13,
+        "borde_compton_MeV": 5.884723684829682,
+        "fraccion_electron_sobre_umbral": 0.975135
+      },
+      {
+        "E_gamma_MeV": 8.58,
+        "borde_compton_MeV": 8.331888899806653,
+        "fraccion_electron_sobre_umbral": 0.98402
+      }
+    ]
+  }
+}

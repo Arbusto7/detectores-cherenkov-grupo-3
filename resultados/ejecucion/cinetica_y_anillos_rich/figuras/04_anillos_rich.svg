@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<text x="500.0" y="38.0" font-size="22" text-anchor="middle" fill="#263746" font-weight="bold">Impactos de fotones en el sensor</text>
+<line x1="202.5" y1="70.0" x2="202.5" y2="500.0" stroke="#dce4e8"/>
+<text x="202.5" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >-7</text>
+<line x1="310.0" y1="70.0" x2="310.0" y2="500.0" stroke="#dce4e8"/>
+<text x="310.0" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >-3.5</text>
+<line x1="417.5" y1="70.0" x2="417.5" y2="500.0" stroke="#dce4e8"/>
+<text x="417.5" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >0</text>
+<line x1="525.0" y1="70.0" x2="525.0" y2="500.0" stroke="#dce4e8"/>
+<text x="525.0" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >3.5</text>
+<line x1="632.5" y1="70.0" x2="632.5" y2="500.0" stroke="#dce4e8"/>
+<text x="632.5" y="524.0" font-size="13" text-anchor="middle" fill="#263746" >7</text>
+<line x1="202.5" y1="500.0" x2="632.5" y2="500.0" stroke="#dce4e8"/>
+<text x="190.5" y="505.0" font-size="13" text-anchor="end" fill="#263746" >-7</text>
+<line x1="202.5" y1="392.5" x2="632.5" y2="392.5" stroke="#dce4e8"/>
+<text x="190.5" y="397.5" font-size="13" text-anchor="end" fill="#263746" >-3.5</text>
+<line x1="202.5" y1="285.0" x2="632.5" y2="285.0" stroke="#dce4e8"/>
+<text x="190.5" y="290.0" font-size="13" text-anchor="end" fill="#263746" >0</text>
+<line x1="202.5" y1="177.5" x2="632.5" y2="177.5" stroke="#dce4e8"/>
+<text x="190.5" y="182.5" font-size="13" text-anchor="end" fill="#263746" >3.5</text>
+<line x1="202.5" y1="70.0" x2="632.5" y2="70.0" stroke="#dce4e8"/>
+<text x="190.5" y="75.0" font-size="13" text-anchor="end" fill="#263746" >7</text>
+<line x1="202.5" y1="500.0" x2="632.5" y2="500.0" stroke="#334e5c" stroke-width="2"/>
+<line x1="202.5" y1="70.0" x2="202.5" y2="500.0" stroke="#334e5c" stroke-width="2"/>
+<text x="417.5" y="563.0" font-size="16" text-anchor="middle" fill="#263746" >x (cm)</text>
+<text x="28.0" y="285.0" font-size="16" text-anchor="middle" fill="#263746" transform="rotate(-90 28 285.0)">y (cm)</text>
+<circle cx="560.2" cy="372.9" r="3.2" fill="#147D92"/>
+<circle cx="446.7" cy="125.0" r="3.2" fill="#147D92"/>
+<circle cx="310.5" cy="397.7" r="3.2" fill="#147D92"/>
+<circle cx="339.2" cy="431.8" r="3.2" fill="#147D92"/>
+<circle cx="259.3" cy="269.4" r="3.2" fill="#147D92"/>
+<circle cx="249.3" cy="306.0" r="3.2" fill="#147D92"/>
+<circle cx="566.2" cy="366.5" r="3.2" fill="#147D92"/>
+<circle cx="489.5" cy="430.5" r="3.2" fill="#147D92"/>
+<circle cx="391.2" cy="452.7" r="3.2" fill="#147D92"/>
+<circle cx="551.2" cy="191.7" r="3.2" fill="#147D92"/>
+<circle cx="252.4" cy="243.4" r="3.2" fill="#147D92"/>
+<circle cx="259.5" cy="285.0" r="3.2" fill="#147D92"/>
+<circle cx="580.5" cy="283.1" r="3.2" fill="#147D92"/>
+<circle cx="266.2" cy="318.2" r="3.2" fill="#147D92"/>
+<circle cx="397.5" cy="126.2" r="3.2" fill="#147D92"/>
+<circle cx="356.0" cy="432.2" r="3.2" fill="#147D92"/>
+<circle cx="577.4" cy="267.3" r="3.2" fill="#147D92"/>
+<circle cx="385.5" cy="119.7" r="3.2" fill="#147D92"/>
+<circle cx="257.3" cy="273.3" r="3.2" fill="#147D92"/>
+<circle cx="433.4" cy="149.7" r="3.2" fill="#E87546"/>
+<circle cx="424.1" cy="426.2" r="3.2" fill="#E87546"/>
+<circle cx="528.1" cy="214.2" r="3.2" fill="#E87546"/>
+<circle cx="416.1" cy="428.5" r="3.2" fill="#E87546"/>
+<circle cx="338.9" cy="401.3" r="3.2" fill="#E87546"/>
+<circle cx="545.7" cy="367.2" r="3.2" fill="#E87546"/>
+<circle cx="389.9" cy="146.5" r="3.2" fill="#E87546"/>
+<circle cx="343.4" cy="167.3" r="3.2" fill="#E87546"/>
+<circle cx="431.1" cy="139.3" r="3.2" fill="#E87546"/>
+<circle cx="462.0" cy="304.5" r="3.2" fill="#27845C"/>
+<circle cx="377.3" cy="291.8" r="3.2" fill="#27845C"/>
+<line x1="656.5" y1="80.0" x2="681.5" y2="80.0" stroke="#147D92" stroke-width="3"/>
+<text x="690.5" y="85.0" font-size="13" text-anchor="start" fill="#263746" >pion</text>
+<line x1="656.5" y1="107.0" x2="681.5" y2="107.0" stroke="#E87546" stroke-width="3"/>
+<text x="690.5" y="112.0" font-size="13" text-anchor="start" fill="#263746" >kaon</text>
+<line x1="656.5" y1="134.0" x2="681.5" y2="134.0" stroke="#27845C" stroke-width="3"/>
+<text x="690.5" y="139.0" font-size="13" text-anchor="start" fill="#263746" >proton</text>
+</svg>

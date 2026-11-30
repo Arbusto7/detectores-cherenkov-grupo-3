@@ -1,0 +1,7 @@
+Ejecución de verificación del paquete
+Comando: python src/main.py
+Resultado: terminó con código de salida 0.
+Python: 3.12.14. NumPy: 2.3.5; ReportLab: 4.4.9.
+En esta instalación SciPy no estaba disponible; se ejecutaron las alternativas documentadas de Gauss-Legendre y bisección.
+La ejecución generó los CSV/JSON/SVG y 14 figuras en PNG y PDF vectorial.
+Resultados de ejemplo: 96.24% de muones superaron el umbral en agua; umbral gamma Compton 420.8 keV; señal media del muón en tanque 40898 fotones y 784.9 fotoelectrones esperados.

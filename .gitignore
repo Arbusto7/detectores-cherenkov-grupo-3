@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.informe_aux/
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
+informe/*.synctex.gz
+.tectonic-cache/

@@ -1,0 +1,14 @@
+parametro,valor,unidad,uso
+alpha,0.0072973525692838015,adimensional,Constante de estructura fina en Frank-Tamm
+masa_electron,0.51099895,MeV/c^2,Masa usada en los umbrales y el efecto Compton
+masa_muon,105.6583755,MeV/c^2,Masa de referencia del muón
+masa_pion,139.57039,MeV/c^2,Masa de referencia del pión
+masa_kaon,493.677,MeV/c^2,Masa de referencia del kaón
+masa_proton,938.27208816,MeV/c^2,Masa de referencia del protón
+indice_agua,1.333,adimensional,Índice de refracción de referencia para agua
+indice_aerogel_RICH,1.03,adimensional,Índice usado en la geometría RICH de proximidad
+indice_aerogel_umbral,1.015,adimensional,Índice usado para la separación por umbral
+coleccion_optica,0.10,fracción,Probabilidad ilustrativa de colección óptica
+semilla_cinematica_RICH,20261010,entero,Semilla pseudoaleatoria reproducible
+semilla_umbral_Compton,20261111,entero,Semilla pseudoaleatoria reproducible
+semilla_produccion_fotonica,20261212,entero,Semilla pseudoaleatoria reproducible

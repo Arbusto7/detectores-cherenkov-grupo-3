@@ -1,0 +1,489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\AtBeginDocument{\shorthandoff{<>}}
+\usepackage{lmodern,microtype,geometry}
+\geometry{margin=2.2cm,top=2.35cm,bottom=2.25cm}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem,graphicx,tikz,xcolor,fancyhdr,titlesec,hyperref}
+\graphicspath{{figuras/}{../figuras/}}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{navy}{HTML}{12324A}
+\definecolor{teal}{HTML}{078A8C}
+\definecolor{aqua}{HTML}{DFF4F1}
+\definecolor{coral}{HTML}{E67855}
+\definecolor{ink}{HTML}{233B4D}
+\definecolor{muted}{HTML}{526777}
+\definecolor{paper}{HTML}{F5F8F7}
+\hypersetup{colorlinks=true,linkcolor=teal!65!black,urlcolor=teal!65!black,citecolor=teal!65!black}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal!80!black}}{\thesubsection}{0.65em}{}
+\setlist[itemize]{leftmargin=1.35em,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=3pt,topsep=4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\dd}{\mathrm{d}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{muted}Detectores Cherenkov y herramientas computacionales}
+\rhead{\small\color{muted}Informe integrado}
+\cfoot{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1cm}
+{\color{teal}\rule{0.13\linewidth}{5pt}}\par\vspace{0.65cm}
+{\Huge\bfseries\color{navy}Luz que identifica partículas\par}
+\vspace{0.35cm}
+{\LARGE\color{ink}Detectores Cherenkov: del umbral al conteo de fotones\par}
+\vspace{0.8cm}
+{\large\color{muted}Informe integrado de física, simulación numérica y herramientas informáticas\par}
+\vspace{1.0cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.88,>=Stealth]
+\draw[navy,line width=2pt,->] (-4.5,0)--(4.6,0) node[right,font=\small\color{navy}]{trayectoria};
+\fill[coral] (0,0) circle (3.2pt);
+\draw[teal,line width=2pt,->] (0,0)--(3.2,2.55);
+\draw[teal,line width=2pt,->] (0,0)--(3.2,-2.55);
+\draw[teal!55,line width=1.3pt] (0.8,0)--(3.1,1.84);
+\draw[teal!55,line width=1.3pt] (0.8,0)--(3.1,-1.84);
+\draw[coral,dashed] (0,0)--(2.1,0);
+\draw[coral] (1.2,0) arc[start angle=0,end angle=38.5,radius=1.2];
+\node[coral,font=\small] at (1.28,0.43) {$\theta_C$};
+\node[navy,font=\small] at (-0.2,-0.4) {partícula};
+\node[teal,font=\small] at (3.6,1.85) {frente de luz};
+\end{tikzpicture}
+\end{center}
+\vfill
+\begin{minipage}{0.92\linewidth}
+\centering
+\textbf{\color{navy}Grupo 3}\\[4pt]
+Juan Agurto \textbullet\ Esteban Pantoja \textbullet\ Nixon Benavides\\
+Asesor: Prof. Jaime A. Betancourt\\
+Herramientas Computacionales para la Física\\
+Departamento de Física, Universidad de Nariño \textbullet\ 2026
+\end{minipage}
+\end{titlepage}
+
+\begin{abstract}
+Este informe presenta una sola cadena de razonamiento: una partícula cargada puede producir luz Cherenkov si su velocidad supera la velocidad de la luz en el medio; el umbral indica cuándo aparece la señal, el ángulo aporta información sobre la velocidad y la cantidad de fotones determina qué tan visible resulta el evento. A partir de este modelo se estudian usos conectados: un contador de umbral en aerogel, un detector RICH que forma anillos y un tanque de agua que registra muones y señales producidas por electrones Compton. Se explican las ecuaciones, los métodos numéricos, las herramientas de programación y los alcances de cada simulación. Los números son resultados del modelo computacional descrito, no mediciones de un detector construido.
+\end{abstract}
+
+\colorbox{aqua}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\textbf{\color{navy}Idea guía.} La señal no aparece por ver directamente la partícula. El programa calcula qué luz produciría, cómo se propaga y qué fracción se convierte en fotoelectrones. Cada etapa añade información y también incertidumbre.\vspace{4pt}}}
+
+\begingroup
+\setlength{\parskip}{0pt}
+\small
+\tableofcontents
+\endgroup
+\newpage
+
+\section{Pregunta y ruta del informe}
+\textbf{Pregunta central:} ¿cómo puede un destello revelar si una partícula atravesó un material, qué tan rápido iba y de qué tipo podría ser?
+
+El objetivo es conectar la explicación física con una implementación computacional reproducible. Se calcula la condición de emisión, el ángulo y los umbrales; se estima la producción de fotones, incluida la longitud de onda y el frenado; se simulan contadores, anillos RICH, muones cósmicos y electrones Compton; y se comparan métodos de integración.
+
+La exposición sigue el flujo de la señal: \textbf{partícula} $\rightarrow$ \textbf{luz en el radiador} $\rightarrow$ \textbf{fotones detectados} $\rightarrow$ \textbf{fotoelectrones} $\rightarrow$ \textbf{decisión o identificación}. Así, umbral, ángulo e intensidad quedan dentro de un mismo relato.
+
+\subsection{Objetivo general y objetivos específicos}
+El objetivo general es explicar y modelar cómo la radiación Cherenkov conecta la velocidad de una partícula con una señal óptica que permite detectarla o identificarla.
+\begin{itemize}
+\item Derivar la condición de emisión, el ángulo del cono y los umbrales de energía y momento en distintos medios.
+\item Simular la formación de anillos RICH, la respuesta de contadores, la emisión durante el frenado y las señales producidas por electrones Compton.
+\item Comparar métodos numéricos, cuantificar incertidumbres estadísticas y documentar los límites del modelo.
+\item Entregar código, tablas y figuras reproducibles con herramientas informáticas abiertas.
+\end{itemize}
+
+\section{Qué significa producir radiación Cherenkov}
+La luz viaja a velocidad $c$ en el vacío y aproximadamente a $c/n$ en un material transparente con índice de refracción $n$. La partícula no supera $c$: basta con que se mueva más rápido que la luz en ese material. La condición de emisión es
+\begin{equation}
+\beta n>1,\qquad \beta\equiv\frac{v}{c}.
+\label{eq:threshold}
+\end{equation}
+Si $\beta n\leq1$, el modelo predice que no se forma el cono.
+
+Una analogía útil es la estela de una lancha: cada punto genera ondas y sus frentes se superponen en una envolvente. En el caso Cherenkov, esa envolvente es un cono. Su semiángulo es
+\begin{equation}
+\cos\theta_C=\frac{1}{\beta n},\qquad
+\theta_C=\arccos\left(\frac{1}{\beta n}\right).
+\label{eq:angle}
+\end{equation}
+Al acercarse al umbral, $\theta_C$ tiende a cero. Para $\beta\rightarrow1$, el máximo del medio es $\theta_{\max}=\arccos(1/n)$; en agua con $n=1.333$, vale aproximadamente $41.4^\circ$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+\draw[navy,line width=1.7pt,->] (-4,0)--(4.1,0) node[right,font=\small]{trayectoria};
+\fill[coral] (0,0) circle (3pt);
+\draw[teal,line width=1.7pt,->] (0,0)--(3.2,2.25);
+\draw[teal,line width=1.7pt,->] (0,0)--(3.2,-2.25);
+\draw[teal!45,line width=1.1pt] (0.65,0)--(3.15,1.76);
+\draw[teal!45,line width=1.1pt] (0.65,0)--(3.15,-1.76);
+\draw[coral,dashed] (0,0)--(2.25,0);
+\draw[coral] (1.15,0) arc[start angle=0,end angle=35,radius=1.15];
+\node[coral,font=\small] at (1.25,0.38) {$\theta_C$};
+\node[navy,font=\small] at (-0.25,-0.35) {emisión};
+\node[teal!80!black,font=\small] at (3.45,1.7) {frente de onda};
+\end{tikzpicture}
+\caption{Geometría esquemática del cono de luz; el dibujo no está a escala experimental.}
+\end{figure}
+
+\subsection{La energía y la masa fijan la velocidad}
+Para relacionar energía y velocidad se usa relatividad especial:
+\begin{equation}
+\gamma=\frac{1}{\sqrt{1-\beta^2}},\qquad
+T=(\gamma-1)mc^2,\qquad
+\beta=\sqrt{1-\frac{1}{\gamma^2}},\qquad
+\beta=\frac{pc}{\sqrt{p^2c^2+m^2c^4}}.
+\label{eq:rel}
+\end{equation}
+A igual momento, una partícula más masiva tiene menor $\beta$ y puede quedar más cerca o por debajo del umbral. Por eso, un ángulo o una respuesta de sí/no permiten separar especies.
+
+\section{Del umbral a la decisión del detector}
+Al combinar \eqref{eq:threshold} con las relaciones relativistas:
+\begin{align}
+\beta_{\mathrm{th}}&=\frac{1}{n},&
+\gamma_{\mathrm{th}}&=\frac{1}{\sqrt{1-1/n^2}},\\
+T_{\mathrm{th}}&=(\gamma_{\mathrm{th}}-1)mc^2,&
+p_{\mathrm{th}}&=\frac{mc}{\sqrt{n^2-1}}.
+\label{eq:thresholds}
+\end{align}
+El medio fija $\gamma_{\mathrm{th}}$, pero la energía umbral crece con la masa. Todas las especies necesitan la misma velocidad fraccional mínima en el mismo medio; el protón requiere más energía que el electrón para alcanzarla.
+
+\begin{table}[ht]
+\centering
+\caption{Umbrales cinéticos en agua ($n=1.333$), según el modelo integrado y los parámetros declarados.}
+\begin{tabular}{lrr}
+\toprule
+Partícula & $T_{\mathrm{th}}$ (MeV) & $p_{\mathrm{th}}$ (GeV/$c$)\\
+\midrule
+Electrón & 0.262 & $5.80\times10^{-4}$\\
+Muón & 54.1 & 0.120\\
+Pión & 71.5 & 0.158\\
+Kaón & 253 & 0.560\\
+Protón & 481 & 1.06\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Un medio con $n$ apenas superior a 1 tiene un umbral de velocidad alto y un ángulo máximo pequeño. El aerogel tiene un índice intermedio entre aire y agua, lo que permite elegir intervalos de momento donde unas especies emiten y otras todavía no.
+
+\subsection{Contador de umbral: una respuesta sencilla}
+Un contador de umbral reduce la señal a una pregunta: ¿hubo al menos un fotoelectrón? La probabilidad depende de la luz media. El modelo usa
+\begin{equation}
+\epsilon=1-\exp\left[-N_1\frac{\sin^2\theta_C}{\sin^2\theta_{\max}}\right],
+\label{eq:eff}
+\end{equation}
+donde $N_1$ es el número medio de fotoelectrones para $\beta\simeq1$. Cerca del umbral la emisión es débil, por lo que la eficiencia no pasa instantáneamente de cero a uno.
+
+Para aerogel con $n=1.015$, los momentos umbrales son aproximadamente 0.80 GeV/$c$ para piones, 2.84 para kaones y 5.40 para protones. Se simuló un haz de 200\,000 partículas con 80\% piones, 15\% kaones y 5\% protones; el momento se sorteó uniformemente entre 0.5 y 6 GeV/$c$. Los fotoelectrones siguieron una distribución de Poisson y hubo disparo si el conteo fue al menos uno.
+
+En la ventana de 1.10 a 2.84 GeV/$c$, el modelo aceptó 99.99\% de los piones, no registró disparos de kaones y obtuvo pureza simulada de piones de 100\%. Es un resultado de esta muestra y sus supuestos, no una garantía para cualquier detector real.
+
+\section{Del ángulo al anillo: detector RICH}
+Un RICH (Ring Imaging Cherenkov) registra la imagen de los fotones. El radio depende del ángulo y de la geometría óptica; junto con el momento medido por otro sistema, permite discriminar partículas.
+
+El modelo de enfoque por proximidad usa un radiador de aerogel de 2 cm con $n=1.03$, seguido de 20 cm de aire. Para un fotón emitido a profundidad $z$, el radio en el sensor se aproxima por
+\begin{equation}
+R=(d-z)\tan\theta_C+L\tan\theta_{\mathrm{aire}},\qquad
+\sin\theta_{\mathrm{aire}}=n\sin\theta_C,
+\label{eq:rich}
+\end{equation}
+donde $d$ es el espesor del aerogel y $L$ la distancia en aire. La segunda relación aplica la ley de Snell.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.78]
+\fill[aqua] (0,0) rectangle (2.4,3.3);
+\fill[paper] (2.4,0) rectangle (9.1,3.3);
+\draw[navy] (0,0) rectangle (2.4,3.3);
+\draw[navy] (2.4,0) rectangle (9.1,3.3);
+\draw[coral,line width=2pt] (9.1,-0.15)--(9.1,3.45);
+\node[navy,align=center] at (1.2,2.4) {aerogel\\$n=1.03$\\2 cm};
+\node[muted,align=center] at (5.8,2.7) {aire\\20 cm};
+\draw[navy,line width=1.5pt,->] (-0.6,1.6)--(3.4,1.6) node[right,font=\small]{partícula};
+\fill[coral] (1.25,1.6) circle (2.5pt);
+\draw[teal,line width=1.5pt] (1.25,1.6)--(9.05,0.5);
+\draw[teal,line width=1.5pt] (1.25,1.6)--(9.05,2.7);
+\draw[teal!70,line width=1.2pt] (1.85,1.6)--(9.05,0.9);
+\draw[teal!70,line width=1.2pt] (1.85,1.6)--(9.05,2.3);
+\node[coral,rotate=90] at (9.55,1.6) {sensor};
+\node[teal!80!black,font=\small] at (6.1,0.35) {fotones};
+\end{tikzpicture}
+\caption{Corte lateral esquemático del RICH de proximidad. El sensor registra un anillo; el dibujo muestra sus rayos laterales.}
+\end{figure}
+
+Se generaron 300 partículas por tipo para diez momentos entre 0.5 y 10 GeV/$c$. Los fotones siguieron un conteo de Poisson con media proporcional a $\sin^2\theta_C$; cada uno tuvo error angular de 6 mrad. A 4 GeV/$c$, los radios medios fueron 5.29 cm para el pión, 4.59 cm para el kaón y 1.61 cm para el protón. El protón está cerca de su umbral y produjo 1.3 fotones por evento, frente a 13.9 del pión. La separación $\pi/K$ fue 18.8 desviaciones estándar a 4 GeV/$c$ y cayó a 2.9 a 10 GeV/$c$, pues los ángulos convergen cuando las velocidades se acercan a $c$.
+
+\section{Cuánta luz produce una partícula}
+El ángulo explica la geometría; Frank--Tamm estima la cantidad y el espectro. Para una partícula de carga $ze$:
+\begin{equation}
+\frac{\dd^2N}{\dd x\,\dd\lambda}
+=\frac{2\pi\alpha z^2}{\lambda^2}
+\left(1-\frac{1}{\beta^2n^2(\lambda)}\right)
+=\frac{2\pi\alpha z^2}{\lambda^2}\sin^2\theta_C(\lambda).
+\label{eq:ft}
+\end{equation}
+Aquí $\alpha$ es la constante de estructura fina y $\lambda$ la longitud de onda. La dependencia $1/\lambda^2$ favorece la luz azul. Para índice constante:
+\begin{equation}
+\frac{\dd N}{\dd x}=2\pi\alpha z^2
+\left(\frac{1}{\lambda_1}-\frac{1}{\lambda_2}\right)\sin^2\theta_C.
+\label{eq:ftintegral}
+\end{equation}
+En agua, entre 300 y 600 nm, para $\beta=1$ y $n=1.333$, se obtienen 334.11 fotones/cm. Al incluir dispersión, el resultado sube a unos 341.1 fotones/cm.
+
+\subsection{Integración numérica y convergencia}
+La integral espectral se evaluó con trapecio compuesto, Simpson compuesto, cuadratura de Gauss--Legendre e integración adaptativa de SciPy con tolerancia relativa $10^{-12}$. La solución analítica sirve como referencia. Para el integrando suave $1/\lambda^2$, pocos nodos de Gauss bastan; las reglas compuestas necesitan más puntos para lograr el mismo error.
+
+\begin{table}[ht]
+\centering
+\caption{Error relativo reportado en la integral entre 300 y 600 nm.}
+\begin{tabular}{rccc}
+\toprule
+Puntos/nodos & Trapecio & Simpson & Gauss--Legendre\\
+\midrule
+3 & $6.9\times10^{-2}$ & $9.3\times10^{-3}$ & $2.5\times10^{-4}$\\
+5 & $1.8\times10^{-2}$ & $8.4\times10^{-4}$ & $3.5\times10^{-7}$\\
+9 & $4.5\times10^{-3}$ & $6.0\times10^{-5}$ & $4.7\times10^{-13}$\\
+17 & $1.1\times10^{-3}$ & $3.9\times10^{-6}$ & $1.7\times10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Estos errores describen esta función y este intervalo; no implican que Gauss--Legendre sea siempre superior. La elección depende de la forma del integrando, la precisión y el coste computacional.
+
+\section{Cuando la partícula se frena: luz a lo largo de la traza}
+En la aproximación de frenado continuo, si $S(T)$ es el poder de frenado y $T_{\mathrm{th}}$ la energía umbral, el total de fotones desde energía inicial $T_0$ se estima con
+\begin{equation}
+N_\gamma(T_0)=\int_{T_{\mathrm{th}}}^{T_0}
+\frac{1}{S(T)}
+\left(\frac{\dd N}{\dd x}\right)_{\!T}\dd T.
+\label{eq:csda}
+\end{equation}
+La integral se aproximó con trapecio sobre 600 energías espaciadas logarítmicamente. En cada punto se calculó emisión y poder de frenado con la parametrización de Rohrlich--Carlson.
+
+En agua, un electrón de 1 MeV produce 79.4 fotones a lo largo de 0.367 cm por encima del umbral. A 10 MeV produce 1578.5 fotones, cerca de 158 por MeV. Para electrones de varios MeV, la luz sigue aproximadamente la energía depositada; por eso los detectores Cherenkov de agua pueden funcionar como calorímetros.
+
+\section{Agua, muones y respuesta del sensor}
+El índice del agua depende de la longitud de onda. Se usó la relación de Cauchy
+\begin{equation}
+n(\lambda)=1.3240+\frac{3092}{\lambda^2},\qquad \lambda\text{ en nm},
+\label{eq:cauchy}
+\end{equation}
+ajustada a valores de referencia del visible. El índice algo mayor para longitudes cortas cambia el ángulo y ensancha la distribución de fotones: es dispersión cromática.
+
+Para muones cósmicos, el momento se sorteó de un espectro fenomenológico proporcional a $(p+p_0)^{-2.7}$ mediante transformación inversa. En 200\,000 muestras, el momento medio fue 4.27 GeV/$c$, la mediana 1.60 GeV/$c$ y el 96.2\% superó el umbral en agua. El 79\% tuvo ángulo mayor que $40^\circ$. La dispersión cromática ensanchó el ángulo cerca de $0.30^\circ$; a 1 m, el radio del anillo fue 89.9 cm. Son resultados del espectro y del modelo óptico adoptados.
+
+El sensor convierte solo una parte de los fotones en fotoelectrones. Las longitudes de onda se sortearon con densidad proporcional a $1/\lambda^2$ y cada fotón se aceptó con probabilidad $QE(\lambda)\epsilon_{\mathrm{col}}$, donde $QE$ es la eficiencia cuántica y $\epsilon_{\mathrm{col}}=10\%$ representa una colección ilustrativa.
+
+Para un muón vertical de 4 GeV/$c$ que atraviesa 120 cm de agua, el modelo produjo 40\,898 fotones y 783.5 fotoelectrones en promedio, con desviación de 28.1, coherente con $\sqrt{\langle N_{\mathrm{PE}}\rangle}\simeq28.0$. Un electrón de 1 MeV produjo 1.54 fotoelectrones en promedio; en cerca del 22\% de las muestras no produjo ninguno. La eficiencia cuántica es típica y la colección no corresponde a un sensor calibrado particular.
+
+\section{Gammas: señal indirecta por efecto Compton}
+Un gamma neutro no produce luz Cherenkov directamente. Puede transferir energía a un electrón por dispersión Compton; si el electrón supera el umbral del agua, sí emite luz. La energía máxima transferida es
+\begin{equation}
+T_{\max}(E_\gamma)=\frac{2E_\gamma^2}{m_ec^2+2E_\gamma}.
+\label{eq:compton}
+\end{equation}
+El gamma mínimo se calculó resolviendo $T_{\max}(E_\gamma)=T_{\mathrm{th}}$ con el método de Brent. En agua se obtuvo aproximadamente 421 keV.
+
+La fracción de electrones de la primera interacción por encima del umbral se estimó mediante muestreo de Klein--Nishina: 27.0\% para gammas de 0.500 MeV, 48.8\% para 0.662 MeV, 90.3\% para 2.223 MeV y 98.4\% para 8.58 MeV. La probabilidad de ver luz depende de la energía transferida al electrón. El cálculo considera solo la primera interacción, no el transporte completo de secundarios.
+
+
+\section{Discusión}
+Los resultados conectan tres niveles de observación. La condición $\beta n>1$ determina si se enciende la señal; el ángulo y el radio del anillo contienen información sobre la velocidad; y el espectro, el transporte de luz y la eficiencia cuántica determinan cuántos fotoelectrones llegan al sensor. Por eso un cambio en el medio afecta tanto el umbral como la geometría y el brillo esperado.
+
+En el modelo, el RICH separa mejor partículas a momentos moderados: a momentos altos sus velocidades se aproximan a $c$ y sus ángulos convergen. En un tanque de agua, el muón relativista genera una señal numerosa, mientras que un gamma solo puede producirla indirectamente al transferir energía a electrones. Estas diferencias explican las aplicaciones de identificación y detección, pero las curvas dependen de parámetros idealizados y no sustituyen la calibración de un detector real.
+
+\section{Gráficas de resultados y lectura física}
+Las figuras siguientes se generaron desde los archivos CSV de la simulación. Sus curvas son resultados del modelo numérico, no datos medidos en un detector construido. Las escalas, unidades y leyendas permiten comparar cada magnitud con las ecuaciones y parámetros descritos arriba.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_01_angulo_beta.pdf}
+\caption{La curva parte del umbral $\beta n=1$ y se aproxima al ángulo máximo de cada medio. El material cambia la geometría del cono.}
+\label{fig:resultado1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_02_umbral_indice.pdf}
+\caption{Al aumentar $n$, baja la energía necesaria para emitir. A índice fijo, las partículas más masivas requieren más energía.}
+\label{fig:resultado2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_03_angulo_energia.pdf}
+\caption{Cada especie alcanza el umbral a una energía distinta; al superar ese punto, el ángulo crece y tiende a saturarse.}
+\label{fig:resultado3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_04_anillos_rich.pdf}
+\caption{Los contornos usan el radio medio de 300 eventos simulados por especie; los marcadores muestran los impactos guardados para un evento de 4 GeV/$c$. La separación de radios codifica la velocidad asociada a cada masa.}
+\label{fig:resultado4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_05_separacion_rich.pdf}
+\caption{Los ángulos de las especies se acercan a alto momento. El gráfico muestra por qué la separación RICH empeora en ese régimen.}
+\label{fig:resultado5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_06_eficiencia.pdf}
+\caption{La respuesta no es un salto perfecto: cerca del umbral, las fluctuaciones en el número de fotoelectrones producen una eficiencia gradual.}
+\label{fig:resultado6}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_07_compton.pdf}
+\caption{El gamma no emite directamente. Al crecer su energía, aumenta la fracción de electrones Compton que supera el umbral Cherenkov.}
+\label{fig:resultado7}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_08_convergencia.pdf}
+\caption{El error relativo disminuye al aumentar los puntos o nodos. Se compara la convergencia de las reglas numéricas frente al valor analítico.}
+\label{fig:resultado8}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_09_electron_csda.pdf}
+\caption{La integral de frenado continuo suma la luz a lo largo de la trayectoria del electrón hasta quedar por debajo del umbral.}
+\label{fig:resultado9}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_10_espectro.pdf}
+\caption{La distribución Frank--Tamm favorece longitudes de onda cortas antes de considerar la respuesta del fotodetector.}
+\label{fig:resultado10}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_11_respuesta_sensor.pdf}
+\caption{La eficiencia cuántica muestra qué fracción de los fotones incidentes puede convertirse en fotoelectrones según su longitud de onda.}
+\label{fig:resultado11}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_12_fotones_beta.pdf}
+\caption{La producción se activa al superar el umbral y aumenta con $\beta$; se comparan el índice constante y la dispersión del agua.}
+\label{fig:resultado12}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_13_distribucion_fotones.pdf}
+\caption{Histograma de la cuenta de fotones simulada para muones. La anchura refleja fluctuaciones estadísticas de los eventos.}
+\label{fig:resultado13}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figura_14_distribucion_fotoelectrones.pdf}
+\caption{El sensor registra una fracción de los fotones. Esta distribución permite visualizar la dispersión de la señal detectable.}
+\label{fig:resultado14}
+\end{figure}
+
+\section{Métodos numéricos y su papel}
+\begin{table}[ht]
+\centering
+\caption{Cada método resuelve una tarea concreta.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.2cm}X}
+\toprule
+Tarea & Método & Uso\\
+\midrule
+Velocidad, umbrales y ángulos & Operaciones vectorizadas de NumPy & Evaluar muchas partículas, energías y medios con las mismas funciones.\\
+Barridos físicos & 400 energías logarítmicas y 300 valores de $n$ & Explorar dependencias sin cambiar la ecuación.\\
+Integral Frank--Tamm & Trapecio, Simpson, Gauss--Legendre e integración adaptativa & Comparar convergencia contra solución analítica.\\
+Electrón que se frena & Trapecio en 600 energías logarítmicas & Sumar la luz a lo largo de la pérdida de energía.\\
+Umbral gamma & Método de Brent para raíces & Encontrar $T_{\max}=T_{\mathrm{th}}$ con error pequeño.\\
+Contadores y sensores & Monte Carlo, Poisson y aceptación aleatoria & Representar fluctuaciones de fotones y fotoelectrones.\\
+Longitudes de onda & Transformación inversa para densidad $1/\lambda^2$ & Muestrear el espectro y aplicar respuesta del sensor.\\
+Electrones Compton & Muestreo de Klein--Nishina en la primera interacción & Estimar la fracción por encima del umbral.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Las curvas de velocidad y ángulo salen directamente de las ecuaciones; no requieren aleatoriedad. Monte Carlo se reserva para conteos discretos, fluctuaciones o distribuciones de entrada.
+
+\section{Herramientas informáticas y reproducibilidad}
+\begin{itemize}
+\item \textbf{Python 3.10 o posterior}: punto de entrada en \texttt{src/main.py}; el modelo, las simulaciones y las figuras están separados por función.
+\item \textbf{NumPy}: operaciones vectorizadas, cuadratura de Gauss--Legendre y números aleatorios con semillas fijas.
+\item \textbf{SciPy, opcional}: integración adaptativa y raíz de Brent; si no está instalado, el programa usa las alternativas implementadas de Gauss--Legendre y bisección.
+\item \textbf{CSV y JSON}: tablas de entrada/salida y resúmenes; los datos de referencia se conservan aparte de las corridas reproducidas.
+\item \textbf{ReportLab y PDFium}: exportación de gráficos vectoriales PDF y versiones PNG para lectura e impresión.
+\item \textbf{LaTeX, TikZ y Tectonic/Overleaf}: ecuaciones, diagramas y composición del informe final.
+\end{itemize}
+El código ejecutable está organizado en \texttt{modelo.py}, \texttt{simulacion.py}, \texttt{graficas.py} y \texttt{main.py}. Las semillas utilizadas son constantes declaradas en cada etapa de simulación, de modo que el muestreo se puede repetir. Las figuras se reconstruyen desde los CSV y los resultados del modelo se distinguen de mediciones experimentales.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=0.8cm,
+box/.style={draw=teal!65!black,fill=paper,rounded corners=2pt,minimum width=2.8cm,minimum height=0.85cm,align=center,font=\small,text=navy},
+arr/.style={->,line width=1.1pt,draw=coral}]
+\node[box] (par) {Parámetros\\CSV y constantes};
+\node[box,right=of par] (model) {Modelo y\\métodos numéricos};
+\node[box,right=of model] (sim) {Simulaciones\\reproducibles};
+\node[box,right=of sim] (out) {Tablas y figuras\\PNG/PDF};
+\draw[arr] (par)--(model);
+\draw[arr] (model)--(sim);
+\draw[arr] (sim)--(out);
+\end{tikzpicture}
+\end{center}
+
+\section{Incertidumbre estadística}
+El conteo de fotones y fotoelectrones se modela como un proceso de Poisson. Para un conteo $N$, la desviación típica es
+\begin{equation}
+\sigma_N=\sqrt{N},\qquad \frac{\sigma_N}{N}=\frac{1}{\sqrt{N}}.
+\label{eq:poisson}
+\end{equation}
+Si se informa una tasa $R=N/t$ durante un intervalo $t$, su incertidumbre estadística es $\sigma_R=\sqrt{N}/t$. Para una fracción estimada a partir de $M$ eventos independientes, $\hat f=k/M$, se usa $\sigma_{\hat f}=\sqrt{\hat f(1-\hat f)/M}$ como aproximación binomial.
+
+En la señal simulada del muón, el promedio de 783.5 fotoelectrones corresponde a una desviación típica de aproximadamente 28.1; esa fluctuación entre eventos no es un error sistemático del instrumento. Las fuentes sistemáticas del modelo son distintas: incertidumbre de $n(\lambda)$, curva de eficiencia cuántica, colección óptica, distribución de momentos, geometría y aproximación de frenado continuo. El cálculo no asigna calibraciones experimentales a esas entradas, por lo que no se presenta una incertidumbre total de detector real.
+
+\section{Validación y limitaciones del modelo}
+Se verificaron relaciones que deben cumplirse: el ángulo se anula en el umbral y tiende a $\arccos(1/n)$ cuando $\beta\rightarrow1$; los umbrales escalan con la masa en un medio fijo; la raíz del gamma satisface $T_{\max}=T_{\mathrm{th}}$; y la dispersión de fotoelectrones coincide con Poisson. La solución analítica de Frank--Tamm se contrastó con las cuadraturas.
+
+Los resultados dependen de aproximaciones: dispersión y tolerancia del índice; espectro cósmico fenomenológico; curva típica de eficiencia cuántica y colección ilustrativa del 10\%; primera dispersión Compton solamente; frenado continuo sin modelar cada colisión; y resolución RICH que no incluye todos los efectos instrumentales. Para predecir un detector real se requieren datos medidos de sus materiales, sensores y geometría.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item La radiación Cherenkov aparece cuando $\beta>1/n$. El umbral vuelve al medio un filtro de velocidad y la masa determina la energía necesaria para cruzarlo.
+\item El ángulo informa sobre velocidad; el número de fotones, sobre la intensidad estadística. Un RICH mide anillos y un contador sencillo responde sí/no.
+\item En aerogel con $n=1.015$, la simulación separó piones entre 1.10 y 2.84 GeV/$c$. En el RICH con $n=1.03$, los radios diferenciaron especies, aunque la separación disminuyó al aumentar el momento.
+\item Integración, búsqueda de raíces y Monte Carlo resolvieron tareas diferentes. La comparación con fórmulas analíticas y límites físicos permitió validar el cálculo.
+\item En agua, los muones relativistas producen señales abundantes; electrones de baja energía y gammas dependen del umbral y de fluctuaciones. El mismo tanque puede registrar trazas brillantes y señales indirectas débiles.
+\item Las herramientas informáticas permiten explorar casos, visualizar relaciones, cuantificar incertidumbres y repetir cálculos con parámetros y semillas documentados.
+\end{enumerate}
+
+\colorbox{aqua}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\textbf{\color{navy}Conclusión general.} La física predice cuándo y cuánta luz se crea; los métodos numéricos calculan la señal esperada; la programación conecta ambos niveles de forma reproducible.\vspace{4pt}}}
+
+\addcontentsline{toc}{section}{Referencias}
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{jelley} J. V. Jelley, \emph{\v{C}erenkov Radiation and its Applications}, Pergamon Press, 1958.
+\bibitem{pdg} R. L. Workman et al. (Particle Data Group), Review of Particle Physics, sección sobre el paso de partículas por la materia, Progress of Theoretical and Experimental Physics, 2022.
+\bibitem{rich} T. Ypsilantis y J. Séguinot, Theory of ring imaging Cherenkov counters, Nuclear Instruments and Methods in Physics Research A, 343, 30--51, 1994.
+\bibitem{water} G. M. Hale y M. R. Querry, Optical constants of water in the 200-nm to 200-$\mu$m wavelength region, Applied Optics, 12, 555--563, 1973.
+\bibitem{source} J. A. Betancourt, informes y simulaciones de condición Cherenkov, umbrales y producción de fotones, asignatura Herramientas Computacionales para la Física, 2026.
+\end{thebibliography}
+\end{document}
+
+
+
