@@ -52,12 +52,6 @@ SciPy es opcional. Cuando está instalado, se usa para integración adaptativa y
 
 El informe puede editarse en Overleaf. Mantenga juntas las carpetas `informe/` y `figuras/`, cargue `informe/informe.tex` y selecciónelo como documento principal. El PDF compilado ya está en `informe/informe.pdf`.
 
-## GitHub
+## Repositorio GitHub
 
-El paquete incluye el historial Git local. Para publicarlo desde una cuenta autorizada del grupo, creen un repositorio vacío y, desde esta carpeta, enlácenlo y suban la rama:
-
-```powershell
-git remote add origin <URL-del-repositorio-del-grupo>
-git branch -M main
-git push -u origin main
-```
+[Detectores Cherenkov — Grupo 3](https://github.com/Arbusto7/detectores-cherenkov-grupo-3)
