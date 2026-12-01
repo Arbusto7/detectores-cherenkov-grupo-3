@@ -33,7 +33,7 @@ Esta carpeta reúne la entrega solicitada por la rúbrica. El informe presenta l
 - `figuras/`: 14 gráficas en PNG y PDF vectorial, con escalas, leyendas y unidades.
 - `informe/`: fuente LaTeX y PDF final compilado.
 - `poster/`: PDF final del póster, con la identificación del Grupo 3 incorporada en el encabezado.
-- `repositorio/README.md`: instrucciones para vincular el repositorio local con GitHub.
+- `repositorio/README.md`: enlace al repositorio del Grupo 3 en GitHub.
 
 Los gráficos representan resultados de simulación, no mediciones tomadas con un detector construido. Los datos de referencia se guardan aparte; ejecutar el programa escribe los resultados nuevos en `resultados/ejecucion/`.
 

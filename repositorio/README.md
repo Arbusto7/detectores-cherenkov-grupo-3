@@ -1,3 +1,5 @@
 # Repositorio del Grupo 3
 
-Proyecto listo como repositorio Git local. El commit inicial contiene el informe, el póster, el código, los datos y las figuras. Para publicar en GitHub, creen un repositorio remoto vacío en la cuenta autorizada del grupo y sigan las instrucciones de `README.md`.
+El código, los datos, las figuras, el informe y el póster del proyecto están disponibles en el repositorio de GitHub:
+
+[Detectores Cherenkov — Grupo 3](https://github.com/Arbusto7/detectores-cherenkov-grupo-3)
